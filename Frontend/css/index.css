@@ -1,0 +1,137 @@
+h2{
+    color: #FF7300;
+    font-weight: 200;
+    font-size: 0.98rem;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+.slogan{
+    color: white;
+    font-size: 8rem;
+    margin-left: 50px;
+    font-weight: 550;
+}
+
+
+.talk{
+    margin-top: 200px;
+}
+.info{
+    visibility: hidden;
+}
+ a{
+    display: block;
+    margin: auto;
+    width: 90%;
+    height: 50px;
+    border-radius: 9px;
+    text-align: center;
+    padding-top: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none ;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn1{
+    background-color: #FF7300;
+    color: #121210;
+}
+.btn2{
+    margin-top: 50px;
+    border: 2px solid #FF7300;
+    color: #FF7300;
+}
+
+.btn1:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 115, 0, 0.35);
+    background-color: #ff851b;
+}
+
+.btn2:hover{
+    transform: translateY(-3px);
+    background-color: rgba(255, 115, 0, 0.12);
+    box-shadow: 0 8px 20px rgba(255, 115, 0, 0.18);
+}
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slogan pehle aaye */
+.slogan {
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.info{
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Buttons thoda baad mein stagger ke saath aayein */
+.btn1 {
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.btn2 {
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+/* Tumhara existing CSS upar waise hi rahega */
+
+@media (max-width: 768px) {
+    h2 {
+        margin-top: 16px;
+        margin-left: 16px;
+        font-size: 0.85rem;
+    }
+
+    .slogan {
+        font-size: clamp(2.5rem, 11.5vw, 3.8rem);
+        margin-top: 150px;
+        margin-left: 20px;
+        margin-right: 20px;
+        line-height: 1.05;
+        text-wrap: none;
+    }
+    
+
+    .info{
+        visibility: visible;
+        color: #7A7872;
+        margin-left: 20px;
+        margin-right: 20px;
+        font-size: 0.9rem
+    }
+
+    .talk {
+        margin-top: 70px;
+    }
+
+    a {
+        width: 88%;
+        height: auto;
+        padding: 16px 0;
+        font-size: 1.15rem;
+    }
+    .btns{
+        margin-top: 150px;
+    }
+
+    .btn2 {
+        margin-top: 20px;
+    }
+
+    .btn1:hover,
+    .btn2:hover {
+        transform: none;
+    }
+
+    a:active {
+        transform: scale(0.98);
+    }
+}

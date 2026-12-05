@@ -1,0 +1,145 @@
+/* header styling */
+
+header{
+    color: #7A7872;
+    margin-top: 30px;
+    margin-left: 20px;
+}
+header a{
+    text-decoration: none;
+}
+header a:visited{
+    color: #7A7872;
+}
+
+/* main styling */
+
+main{
+    width: 50%;
+    margin: auto;
+    margin-top: 150px;
+}
+
+p{
+    color: #7A7872;
+    font-size: 1.2rem;
+}
+h1{
+    color: #FF7300;
+    font-size: 4rem;
+    margin-top: 10px;
+}
+.btns{
+    margin-top: 20px;
+}
+button{
+    width: 300px;
+    height: 60px;
+    border: 2px solid #FF7300;
+    background-color: #121210;
+    color: #FF7300;
+    border-radius: 13px;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.btn-2{
+    margin-left: 10px;
+}
+
+.room-status{
+    margin-top: 20px;
+}
+.circle{
+    background-color: #FF7300;
+    border: 1px solid #FF7300;
+    border-radius: 50%;
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+}
+
+.c2{
+    background-color: #121210;
+    
+}
+
+.wait{
+    color: white;
+    margin-left: 10px;
+}
+
+/* footer styling */
+
+footer{
+    color: #7A7872;
+    margin-top: 350px;
+    margin-left: 20px;
+}
+
+
+/* animation */
+button:hover{
+    transform: translateY(-3px);
+    background-color: rgba(255, 115, 0, 0.12);
+    box-shadow: 0 8px 20px rgba(255, 115, 0, 0.18);
+    cursor: pointer;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+p{
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+h1{
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.btns{
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.room-status{
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+footer{
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+/* Responsiveness */
+
+@media (max-width: 768px){
+    main{
+        margin-top: 30px ;
+        margin-left: 30px;
+    }
+    h1{
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    p{
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+
+    button{
+        width: 200px;
+        height: 50px;
+        margin-left: 5px;
+    }
+    
+    .btns{
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+    }
+}
