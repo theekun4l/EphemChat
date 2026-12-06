@@ -1,49 +1,32 @@
-import socket
-import threading
+from fastapi import WebSocket,FastAPI
+from Room_manager import manager
+from fastapi.middleware.cors import CORSMiddleware
 
-#creating socket
-def create_socket():
-    global s , host , client
-    s = socket.socket()
-    host = ""
-    client = 9999
+app =  FastAPI()
 
-#binding ports
-def bind_ports():
-    s.bind((host,client))
-    s.listen(5)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-#client handling
-def handle_client(conn,addr):
-    print('connected by adddress: ',addr)
-    while True:
-        data = conn.recv(1024)
+@app.post('/create-room')
 
-        if not data:
-            print("Client disconnected")
-            break
-        
-        broadcast(data,conn)
+def create_room():
+    code = manager.create_room()
+    return {'room_code':code}
 
-    conn.close()
-    clients.remove(conn)
+@app.websocket("/ws/{room_code}")
 
+async def websocket_endpoint(websocket: WebSocket,room_code: str):
+    if manager.can_join_room(room_code):
+        await websocket.accept()
+        manager.rooms[room_code]['users'].append(websocket)
+        while True:
+            data = await websocket.receive_text()
+            await websocket.send_text(f"Message text was: {data}")
 
-#message broadcast
-def broadcast(message,sender):
-    for client in clients:
-        if client != sender:
-            client.sendall(message)
-            
-
-def main():
-    global clients 
-    clients = [] #number of clients connected at a time list
-    create_socket()
-    bind_ports()
-    while True:
-        conn,addr = s.accept()
-        clients.append(conn)
-        t1 = threading.Thread(target=handle_client,args=(conn,addr))
-        t1.start()
-main()
+    else:
+        await websocket.close(code=1008)

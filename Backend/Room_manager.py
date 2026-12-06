@@ -27,6 +27,11 @@ class RoomManager:
         else:
             return self.rooms.get(code)
 
+    def can_join_room(self,code):
+        if (code in self.rooms) and (len(self.rooms[code]['users']) < 2 ):
+            return True
+        return False
+
     def leave_room(self):
         pass
 
@@ -37,17 +42,3 @@ class RoomManager:
 
 manager = RoomManager()
 
-while True:
-    user = input("1/2:" )
-    if user  == "1":
-        code  = manager.create_room()
-        print("Room created successfully!! room code:",code)
-    else:
-        while True:
-            c = input(":")
-            if flag := manager.get_room(c):
-                print("Room joined  successfully")
-                break
-            else:
-
-                print("try again")                
