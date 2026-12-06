@@ -1,4 +1,4 @@
-from fastapi import WebSocket,FastAPI
+from fastapi import WebSocket,FastAPI,WebSocketDisconnect
 from Room_manager import manager
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -24,9 +24,13 @@ async def websocket_endpoint(websocket: WebSocket,room_code: str):
     if manager.can_join_room(room_code):
         await websocket.accept()
         manager.rooms[room_code]['users'].append(websocket)
-        while True:
-            data = await websocket.receive_text()
-            await websocket.send_text(f"Message text was: {data}")
+        try:
+            while True:
+                data = await websocket.receive_text()
+                await websocket.send_text(f"Message text was: {data}")
+
+        except WebSocketDisconnect:
+            await manager.leave_room(room_code)
 
     else:
         await websocket.close(code=1008)

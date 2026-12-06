@@ -2,33 +2,66 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Create room</title>
     <link rel="stylesheet" href="../css/lobby.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header>
-        <a href="index.html">← cancel</a>
-    </header>
-    <main>
-        <p>
-            ROOM CODE
-        </p>
-        <h1>ABC - 123</h1>
-        <div class="btns">
-            <button class="btn-1">Copy code</button>
-            <button class="btn-2">Copy link</button>
+
+    <!-- Pehle banda seedha chat screen pe aata hai (waiting state) -->
+    <div id="chat">
+
+        <div class="chat-top">
+            <div>
+                <div class="chat-code" id="chat-code"></div>
+                <div class="presence">
+                    <span class="pdot on"></span> you
+                    <span class="pdot" id="pdot-partner"></span> <span id="presence-text">waiting…</span>
+                </div>
+            </div>
+            <!-- link hai, toh JS ke bina bhi kaam karta hai: page chhodte hi socket band -->
+            <a class="leave" id="leave" href="index.html">Leave</a>
         </div>
-        <div class="room-status">
-            <span class="circle c1"></span>
-            <span class="circle c2"></span>
-            <span class="wait">1/2 | waiting for someone...</span>
+
+        <div class="chat-msgs" id="msgs" aria-live="polite">
+
+            <!-- tera original lobby content, ab chat ke andar ek card mein -->
+            <div class="wait-card" id="wait-card">
+                <p class="wc-label">
+                    ROOM CODE
+                </p>
+                <h1>ABC - 123</h1>
+                <div class="btns">
+                    <button class="btn-1">Copy code</button>
+                    <button class="btn-2">Copy link</button>
+                </div>
+                <div class="room-status">
+                    <span class="circle c1"></span>
+                    <span class="circle c2"></span>
+                    <span class="wait">1/2 | waiting for someone...</span>
+                </div>
+                <div class="wc-note">
+                    Share the code with one person. If you leave, the room is destroyed.
+                </div>
+            </div>
+
         </div>
-    </main>
-    <footer>
-        Share the code with one person.If you leave,the room is destroyed.
-    </footer>
+
+        <form class="chat-form" id="chat-form">
+            <input type="text" id="msg-input" placeholder="Unlocks when someone joins" autocomplete="off" aria-label="Message" disabled>
+            <button type="submit" class="send" disabled>Send</button>
+        </form>
+
+    </div>
+
+    <!-- Room destroyed state (JS baad mein dikhayega) -->
+    <div id="destroyed" hidden>
+        <h2>Room destroyed.</h2>
+        <div class="d-msg" id="destroyed-msg"></div>
+        <a class="d-btn" href="index.html">New room</a>
+    </div>
+
     <script src="../scripts/lobby.js"></script>
 </body>
 </html>

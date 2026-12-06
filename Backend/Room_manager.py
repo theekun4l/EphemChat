@@ -32,13 +32,23 @@ class RoomManager:
             return True
         return False
 
-    def leave_room(self):
-        pass
+    async def leave_room(self, code):
+        if code in self.rooms:
+            users = self.rooms[code]['users']
+
+            for user in users:
+                await user.close(code=1000, reason="Room closed")
+
+            del self.rooms[code]
 
     def generate_code(self):
         characters = string.ascii_uppercase + string.digits
         room_code = ''.join(secrets.choice(characters) for _ in range(6))
         return room_code
+
+    async def broadcast(self, code, message):
+        for user in self.rooms[code]['users']:
+            await user.send_text(message)
 
 manager = RoomManager()
 

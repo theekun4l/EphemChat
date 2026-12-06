@@ -1,145 +1,320 @@
-/* header styling */
-
-header{
-    color: #7A7872;
-    margin-top: 30px;
-    margin-left: 20px;
-}
-header a{
-    text-decoration: none;
-}
-header a:visited{
-    color: #7A7872;
+/* ---------- tokens ---------- */
+:root{
+    --accent: #FF7300;
+    --bg: #121210;
+    --panel: #16161a;
+    --line: #26262b;
+    --text: #e6e4dd;
+    --muted: #8c867c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* main styling */
+[hidden]{ display: none !important; }
 
-main{
-    width: 50%;
-    margin: auto;
-    margin-top: 150px;
-}
+body{ color: var(--text); }
 
-p{
-    color: #7A7872;
-    font-size: 1.2rem;
-}
-h1{
-    color: #FF7300;
-    font-size: 4rem;
-    margin-top: 10px;
-}
-.btns{
-    margin-top: 20px;
-}
-button{
-    width: 300px;
-    height: 60px;
-    border: 2px solid #FF7300;
-    background-color: #121210;
-    color: #FF7300;
-    border-radius: 13px;
-    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-}
-.btn-2{
-    margin-left: 10px;
+:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-.room-status{
-    margin-top: 20px;
+@keyframes fadeSlideUp{
+    from{ opacity: 0; transform: translateY(30px); }
+    to{ opacity: 1; transform: translateY(0); }
 }
-.circle{
-    background-color: #FF7300;
-    border: 1px solid #FF7300;
+
+/* ---------- chat shell ---------- */
+#chat{
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* ---------- header ---------- */
+.chat-top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--line);
+}
+.chat-code{
+    min-height: 1.2em;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+.presence{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+.pdot{
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--accent);
     border-radius: 50%;
-    display: inline-block;
-    width: 15px;
-    height: 15px;
+}
+.pdot.on{ background-color: var(--accent); }
+.presence .pdot:nth-of-type(2){ margin-left: 8px; }
+
+.leave{
+    padding: 9px 18px;
+    border: 2px solid var(--accent);
+    border-radius: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.leave:hover{
+    transform: translateY(-2px);
+    background-color: rgba(255, 115, 0, 0.12);
+    box-shadow: 0 8px 20px rgba(255, 115, 0, 0.18);
 }
 
-.c2{
-    background-color: #121210;
-    
+/* ---------- messages area ---------- */
+.chat-msgs{
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px;
+    transition: filter 0.7s ease, opacity 0.7s ease;
+}
+.chat-msgs.vanish{
+    filter: blur(8px);
+    opacity: 0;
 }
 
-.wait{
-    color: white;
-    margin-left: 10px;
+/* ---------- waiting card (original lobby content) ---------- */
+.wait-card{
+    margin: auto 0;
+    padding: 28px 20px;
+    text-align: center;
+    background-color: var(--panel);
+    border: 1.5px dashed #3a3a40;
+    border-radius: 20px;
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
-
-/* footer styling */
-
-footer{
-    color: #7A7872;
-    margin-top: 350px;
-    margin-left: 20px;
+/* JS partner aane pe isko .gone dega, phir remove kar dega */
+.wait-card.gone{
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
 }
-
-
-/* animation */
-button:hover{
+.wc-label{
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+}
+.wait-card h1{
+    margin: 12px 0 20px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: clamp(2.1rem, 11vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+}
+.wait-card .btns{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.wait-card .btns button{
+    height: 44px;
+    padding: 0 18px;
+    border: 2px solid var(--accent);
+    border-radius: 13px;
+    background-color: transparent;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.wait-card .btns button:hover{
     transform: translateY(-3px);
     background-color: rgba(255, 115, 0, 0.12);
     box-shadow: 0 8px 20px rgba(255, 115, 0, 0.18);
-    cursor: pointer;
-}
-
-@keyframes fadeSlideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-p{
-    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-h1{
-    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.btns{
-    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .room-status{
-    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
 }
-footer{
-    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+.circle{
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background-color: var(--accent);
+}
+.c2{ background-color: transparent; }
+.c2.filled{ background-color: var(--accent); }
+.wait{
+    margin-left: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+}
+.wc-note{
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
 }
 
+/* ---------- bubbles (JS baad mein use karega) ---------- */
+.bubble{
+    max-width: 78%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.bubble.them{
+    align-self: flex-start;
+    background-color: #222226;
+    border-bottom-left-radius: 4px;
+}
+.bubble.me{
+    align-self: flex-end;
+    background-color: var(--accent);
+    color: #121210;
+    border-bottom-right-radius: 4px;
+}
+.bubble.sys{
+    align-self: center;
+    background: none;
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-align: center;
+}
 
-/* Responsiveness */
+/* ---------- composer ---------- */
+.chat-form{
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+}
+.chat-form input{
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid #3a3a40;
+    border-radius: 12px;
+    background-color: #1a1a1d;
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    caret-color: var(--accent);
+}
+.chat-form input:focus{ border-color: var(--accent); }
+.chat-form .send{
+    width: 84px;
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--accent);
+    color: #121210;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+.chat-form .send:hover:enabled{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 115, 0, 0.3);
+}
+.chat-form input:disabled,
+.chat-form .send:disabled{
+    opacity: 0.45;
+    cursor: not-allowed;
+}
 
-@media (max-width: 768px){
-    main{
-        margin-top: 30px ;
-        margin-left: 30px;
-    }
-    h1{
-        font-size: 2rem;
-        font-weight: 700;
-    }
-    p{
-        font-size: 0.85rem;
-        font-weight: 600;
+/* ---------- destroyed ---------- */
+#destroyed{
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+#destroyed h2{
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+    line-height: 1.05;
+}
+.d-msg{ color: var(--muted); }
+.d-btn{
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin-top: 14px;
+    padding: 16px 0;
+    border-radius: 13px;
+    background-color: var(--accent);
+    color: #121210;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ---------- desktop ---------- */
+/* ---------- desktop ---------- */
+@media (min-width: 641px){
+
+    #chat{
+        width: 100%;
+        max-width: none;
+        min-height: 100dvh;
+        height: 100dvh;
+        margin: 0;
+        border: none;
     }
 
+    .chat-top{
+        padding: 22px 5%;
+    }
 
-    button{
-        width: 200px;
-        height: 50px;
-        margin-left: 5px;
+    .chat-msgs{
+        padding: 28px 5%;
     }
-    
-    .btns{
-        margin-top: 20px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
+
+    .chat-form{
+        padding: 16px 5%;
     }
+
+    .wait-card{
+        max-width: 600px;
+        width: 100%;
+        margin: auto;
+        align-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .wait-card{ animation: none; transition: none; }
+    .chat-msgs{ transition: none; }
 }
