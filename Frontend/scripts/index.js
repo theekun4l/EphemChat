@@ -6,7 +6,7 @@ createRoom.addEventListener('click', async () => {
 
     try {
         const response = await fetch("http://127.0.0.1:8000/create-room", {
-            method: "POST"
+            method: "POST",
         });
 
         if (!response.ok) {
