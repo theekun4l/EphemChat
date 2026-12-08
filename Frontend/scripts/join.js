@@ -34,7 +34,7 @@ form.addEventListener("submit", async (event) => {
         roomCode += input.value.toUpperCase();
     });
 
-    const res = await fetch("http://127.0.0.1:8000/join-room", {
+    const res = await fetch("https://ephemchat-backend.onrender.com/join-room", {
     method: "POST",
     headers: {
         "Content-Type": "application/json"

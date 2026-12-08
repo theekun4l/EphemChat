@@ -5,7 +5,7 @@ console.log(createRoom);
 createRoom.addEventListener('click', async () => {
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/create-room", {
+        const response = await fetch("https://ephemchat-backend.onrender.com/create-room", {
             method: "POST",
         });
 

@@ -28,7 +28,7 @@ const textMsg = document.querySelector('#msgs')
 
 h1.textContent = code;
 
-const socket = new WebSocket(`ws://127.0.0.1:8000/ws/${code}`);
+const socket = new WebSocket( `wss://ephemchat-backend.onrender.com/ws/${code}`);
 
 window.addEventListener("beforeunload", () => {
     console.log("Page is unloading");
