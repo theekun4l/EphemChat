@@ -2,8 +2,6 @@ import json
 import secrets
 import string
 
-
-
 class RoomManager:
 
     def __init__(self):
@@ -60,11 +58,8 @@ class RoomManager:
         room_code = ''.join(secrets.choice(characters) for _ in range(6))
         return room_code
 
-
     async def broadcast(self, code, message):
         for user in self.rooms[code]['users'].values():
             await user.send_text(json.dumps(message))
 
-
 manager = RoomManager()
-
