@@ -59,11 +59,13 @@ async def websocket_endpoint(websocket: WebSocket,room_code: str):
             while True:
                 data = await websocket.receive_text()
                 payload = {
+                    'type':'message',
                     'sender':user_id,
                     'message':data, 
                     'time': datetime.now().strftime("%H:%M")
                 }
                 manager.rooms[room_code]['messages'].append(payload)
+                await manager.broadcast(room_code,payload)
                 
         except WebSocketDisconnect:
             print(f"{user_id} disconnected from {room_code}")

@@ -58,8 +58,14 @@ class RoomManager:
         room_code = ''.join(secrets.choice(characters) for _ in range(6))
         return room_code
 
-    async def broadcast(self, code, message):
-        for user in self.rooms[code]['users'].values():
-            await user.send_text(json.dumps(message))
+    async def broadcast(self, code, message, sender):
+        room = self.rooms.get(code)
+
+        if room is None:
+            return
+
+        for user in room["users"].values():
+            if user != message.sender:
+                await user.send_text(message)
 
 manager = RoomManager()

@@ -28,6 +28,19 @@ const textMsg = document.querySelector('#msgs')
 
 h1.textContent = code;
 
+// to display chat 
+function displayMessage(value, type){
+    const bubble = document.createElement('div');
+
+    bubble.classList.add('bubble', type);
+
+    bubble.textContent = value;
+
+    textMsg.appendChild(bubble);
+
+    textMsg.scrollTop = textMsg.scrollHeight;
+}
+
 const socket = new WebSocket( `wss://ephemchat-backend.onrender.com/ws/${code}`);
 
 window.addEventListener("beforeunload", () => {
@@ -66,6 +79,9 @@ socket.onmessage = (event) => {
             destroyedMsg.textContent = data.message;
         }
     }
+    if (data.type === "message") {
+        renderMessage(data.text, "received");
+    }
 };
 
 socket.onclose = (event) => {
@@ -89,4 +105,13 @@ Your room code is: ${code}
 
 Join here: http://127.0.0.1:3000/Frontend/templates/join.html`);
     copyLink.textContent = 'link copied!!'
+});
+
+sendBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (textInput.value.trim()) {
+        displayMessage(textInput.value, 'me');
+        textInput.value = '';
+    }
 });
